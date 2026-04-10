@@ -1,0 +1,29 @@
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import connectDB from './config/db';
+import authRoutes from './routes/authRoutes';
+import applicationRoutes from './routes/applicationRoutes';
+import aiRoutes from './routes/aiRoutes';
+
+
+dotenv.config();
+connectDB();
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(cors());
+app.use(express.json());
+app.use('/api/applications', applicationRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/applications', applicationRoutes);
+app.use('/api/ai', aiRoutes);
+
+app.get('/', (req, res) => {
+  res.send('Job Tracker API is running...');
+});
+
+app.listen(PORT, () => {
+  console.log(`Server is sprinting on port ${PORT}`);
+});
