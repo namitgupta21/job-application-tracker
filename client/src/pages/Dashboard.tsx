@@ -273,7 +273,7 @@ export default function Dashboard() {
                   <div
                     ref={provided.innerRef}
                     {...provided.droppableProps}
-                    className="flex-1 space-y-3 overflow-y-auto min-h-[100px] custom-scrollbar"
+                    className="flex-1 space-y-3 overflow-y-auto min-h-25 custom-scrollbar"
                   >
                     {applications
                       ?.filter((app: any) => app.status === column)
