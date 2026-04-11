@@ -9,7 +9,7 @@ import aiRoutes from './routes/aiRoutes';
 
 dotenv.config();
 connectDB();
-
+console.log("Check in index.ts - Key exists:", !!process.env.GEMINI_API_KEY);
 const app = express();
 const PORT = process.env.PORT || 5000;
 
