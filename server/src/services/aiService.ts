@@ -45,7 +45,11 @@ export const generateResumeSuggestions = async (jdText: string) => {
       ${jdText}
     `
   });
-
+  
+  //this is a comment
+  // this is added just to check if the files are being updated properly on github 
+  // thank you for reading this comment, have a nice day :D 
+  
   // Try to parse as JSON array, fallback to raw text if Gemini returns a string
   try {
     if(typeof(response.text) !== 'string') {
