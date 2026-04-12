@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Loader2, Copy, Check } from "lucide-react"; // For loading and copy buttons
+import { Loader2, Copy } from "lucide-react"; // For loading and copy buttons
 import { Button } from "@/components/ui/button";
 import { Plus, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -29,7 +29,7 @@ export default function Dashboard() {
   const [aiResult, setAiResult] = useState<any>(null); // To store parsed data + suggestions
 
   // Automatically fetches your applications from the backend
-  const { data: applications, isLoading } = useQuery({
+  const { data: applications } = useQuery({
     queryKey: ["applications"],
     queryFn: async () => {
       const res = await api.get("/applications");
@@ -241,10 +241,7 @@ export default function Dashboard() {
 
           <Button
             variant="outline"
-            onClick={() => {
-              localStorage.removeItem("token");
-              navigate("/login");
-            }}
+            onClick={handleLogout}
             className="gap-2 text-red-600"
           >
             <LogOut size={18} /> Logout
