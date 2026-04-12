@@ -13,7 +13,7 @@ console.log("Check in index.ts - Key exists:", !!process.env.GEMINI_API_KEY);
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+app.use(cors({ origin: '*' })); // Allow all origins for development, adjust in production
 app.use(express.json());
 app.use('/api/applications', applicationRoutes);
 app.use('/api/auth', authRoutes);
