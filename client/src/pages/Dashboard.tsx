@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { DragDropContext, Droppable } from "@hello-pangea/dnd";
 import api from "@/lib/api";
-import JobCard from "@/components/ui/jobCard";
+import JobCard from "@/components/ui/JobCard";
 import { useState } from "react";
 import {
   Dialog,
