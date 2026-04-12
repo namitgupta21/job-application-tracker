@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User';
 
 // Extend the Express Request type to include the user object
-interface AuthRequest extends Request {
+export interface AuthRequest extends Request {
   user?: any;
 }
 
